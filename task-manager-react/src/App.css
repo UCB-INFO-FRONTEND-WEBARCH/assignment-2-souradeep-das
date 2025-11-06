@@ -1,0 +1,263 @@
+/* ========== RESET AND BASE STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Roboto font */
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: #ffffff;
+}
+
+/* ========== HEADER STYLES ========== */
+.main-header {
+    background-color: #dc4c3e;
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex; /* Flexbox for layout */
+    justify-content: space-between;
+    align-items: center;
+    position: fixed; /* Fixed header while scrolling */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 48px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.menu-icon {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 6px 12px;
+    gap: 8px;
+}
+
+.search-icon {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+}
+
+.search-input {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif; /* Roboto font for input */
+    width: 200px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.task-counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.check-icon {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+}
+
+/* ========== LAYOUT CONTAINER ========== */
+.container {
+    display: flex;
+    margin-top: 48px;
+    height: calc(100vh - 48px);
+}
+
+/* ========== NAVIGATION STYLES ========== */
+.sidebar {
+    background-color: #fefbf2;
+    width: 300px;
+    padding: 0;
+    border-right: 1px solid #e6e6e6;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 12px;
+}
+
+.nav-item:hover {
+    background-color: #f5f5f5;
+}
+
+.nav-item.active {
+    background-color: #f0f0f0;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-text {
+    flex: 1;
+    color: #000000;
+    font-size: 14px;
+}
+
+.nav-count {
+    color: #7e7d79;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ========== MAIN CONTENT STYLES ========== */
+.main-content {
+    flex: 1;
+    padding: 24px;
+    background-color: #ffffff;
+    overflow-y: auto;
+}
+
+.main-content h1 {
+    font-size: 20px;
+    color: #000000;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 12px;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-checkbox {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.task-checkbox:checked {
+    background-color: #dc4c3e;
+    border-color: #dc4c3e;
+}
+
+.task-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.task-label {
+    cursor: pointer;
+    color: #000000;
+    font-size: 14px;
+    flex: 1;
+}
+
+.task-checkbox:checked + .task-label {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* ========== DELETE BUTTON STYLES ========== */
+.task-item:hover .delete-btn {
+    opacity: 1 !important;
+}
+
+.delete-btn {
+    background: none !important;
+    border: none !important;
+    color: #dc4c3e !important;
+    cursor: pointer !important;
+    font-size: 18px !important;
+    padding: 4px 8px !important;
+    margin-left: auto !important;
+    opacity: 0 !important;
+    transition: opacity 0.2s !important;
+}
+
+.delete-btn:hover {
+    background-color: #f5f5f5 !important;
+    border-radius: 4px !important;
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+@media (max-width: 480px) {
+    .sidebar {
+        display: none;
+    }
+    
+    .container {
+        flex-direction: column;
+    }
+    
+    .main-content {
+        width: 100%;
+        padding: 16px;
+    }
+    
+    .search-input {
+        width: 150px;
+    }
+}
